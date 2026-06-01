@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SISTEMA — DEMONIKE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="particles"></canvas>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-badge">DN</div>
+      <div class="header-text">
+        <h1 class="site-title">SISTEMA DA <span class="accent"> DEMONIKE</span></h1>
+        <p class="site-subtitle">Uso exclusivo membros DEMONIKE</p>
+      </div>
+      <div class="header-badge right">DN</div>
+    </div>
+    <div class="header-line">
+      <span class="line-glow"></span>
+    </div>
+  </header>
+
+  <!-- Main Grid -->
+  <main class="main-grid">
+
+    <!-- Card 1: Entrada -->
+    <section class="card card--entrada">
+      <div class="card-border-anim"></div>
+      <div class="card-header">
+        <span class="card-icon">💰</span>
+        <div>
+          <h2 class="card-title entrada-color">ENTRADA</h2>
+          <p class="card-subtitle">Valor Recebido do Cliente</p>
+        </div>
+      </div>
+
+      <div class="input-section">
+        <label class="input-label">VALOR BRUTO RECEBIDO</label>
+        <div class="input-wrap">
+          <span class="input-prefix">R$</span>
+          <input
+            type="text"
+            id="valor-input"
+            class="valor-input"
+            placeholder="0"
+            inputmode="numeric"
+            autocomplete="off"
+          />
+        </div>
+        <p class="input-hint">Digite o valor em reais (ex: 1000000)</p>
+      </div>
+
+      <!-- Parceiro Toggle -->
+      <div class="parceiro-section">
+        <div class="parceiro-header">
+          <span class="parceiro-label-title">TIPO DE CLIENTE</span>
+        </div>
+        <div class="parceiro-toggle-row" id="toggle-parceiro">
+          <div class="toggle-option" id="opt-nao-parceiro">
+            <span class="option-icon">👤</span>
+            <div>
+              <span class="option-name">NÃO PARCEIRO</span>
+              <span class="option-pct">60% de repasse</span>
+            </div>
+          </div>
+          <div class="toggle-track" id="toggle-track">
+            <div class="toggle-thumb" id="toggle-thumb"></div>
+          </div>
+          <div class="toggle-option" id="opt-parceiro">
+            <div>
+              <span class="option-name">PARCEIRO</span>
+              <span class="option-pct">65% de repasse</span>
+            </div>
+            <span class="option-icon">🤝</span>
+          </div>
+        </div>
+
+        <div class="active-badge" id="active-badge">
+          <span id="badge-text">⚪ CLIENTE NÃO PARCEIRO — 60%</span>
+        </div>
+      </div>
+
+      <!-- Calcular Button -->
+      <button class="btn-calcular" id="btn-calcular">
+        <span class="btn-calcular-text">CALCULAR</span>
+        <span class="btn-calcular-icon">⚡</span>
+      </button>
+
+    </section>
+
+    <!-- Card 2: Resultado -->
+    <section class="card card--resultado" id="card-resultado">
+      <div class="card-border-anim"></div>
+      <div class="card-header">
+        <span class="card-icon">📊</span>
+        <div>
+          <h2 class="card-title resultado-color">RESULTADO</h2>
+          <p class="card-subtitle">Demonstrativo do Cálculo</p>
+        </div>
+      </div>
+
+      <div id="resultado-empty" class="resultado-empty">
+        <div class="empty-icon">🔒</div>
+        <p class="empty-text">Aguardando cálculo...</p>
+        <p class="empty-sub">Preencha o valor e clique em calcular</p>
+      </div>
+
+      <div id="resultado-content" class="resultado-content hidden">
+
+        <div class="result-row">
+          <span class="result-label">VALOR RECEBIDO</span>
+          <span class="result-value" id="res-recebido">—</span>
+        </div>
+
+        <div class="result-divider"></div>
+
+        <div class="result-row result-row--highlight">
+          <span class="result-label-main">VALOR ENVIADO AO CLIENTE</span>
+          <span class="result-value-main" id="res-enviado">—</span>
+        </div>
+
+        <div class="result-row">
+          <span class="result-label">VALOR RESTANTE DA OPERAÇÃO</span>
+          <span class="result-value" id="res-restante">—</span>
+        </div>
+
+        <div class="result-divider"></div>
+
+        <div class="result-row result-row--maquina">
+          <span class="result-label">TAXA DA MÁQUINA (20%)</span>
+          <span class="result-taxa" id="res-maquina">—</span>
+        </div>
+
+        <div class="result-row result-row--divisao">
+          <span class="result-label-main">VALOR DISPONÍVEL PARA DIVISÃO</span>
+          <span class="result-value-main" id="res-divisao">—</span>
+        </div>
+
+        <div class="result-divider"></div>
+
+        <div class="result-row result-row--membro">
+          <span class="result-label">VALOR DO MEMBRO (30%)</span>
+          <span class="result-value-accent" id="res-membro">—</span>
+        </div>
+
+        <div class="result-row result-row--faccao">
+          <span class="result-label">VALOR PARA O PAINEL DA FACÇÃO (70%)</span>
+          <span class="result-value-accent2" id="res-faccao">—</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Card 3: Info -->
+    <section class="card card--info">
+      <div class="card-border-anim"></div>
+      <div class="card-header">
+        <span class="card-icon">⚙</span>
+        <div>
+          <h2 class="card-title info-color">REGRAS</h2>
+          <p class="card-subtitle">Tabela de Repasse</p>
+        </div>
+      </div>
+
+      <div class="rules-list">
+        <div class="rule-row rule-row--nao-parceiro" id="rule-np">
+          <div class="rule-icon-wrap">👤</div>
+          <div class="rule-body">
+            <span class="rule-title">CLIENTE NÃO PARCEIRO</span>
+            <span class="rule-formula">Taxa: 40%</span>
+          </div>
+          <div class="rule-pct">40%</div>
+        </div>
+
+        <div class="rule-row rule-row--parceiro" id="rule-p">
+          <div class="rule-icon-wrap">🤝</div>
+          <div class="rule-body">
+            <span class="rule-title">CLIENTE PARCEIRO</span>
+            <span class="rule-formula">Taxa: 35%</span>
+          </div>
+          <div class="rule-pct parceiro-pct">35%</div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <p class="info-title">⚠ AVISO DO SISTEMA</p>
+        <p class="info-desc">Este sistema é exclusivo para uso interno. Todos os cálculos são realizados localmente. <strong>Parceiros recebem +5%</strong> sobre o valor bruto informado.</p>
+      </div>
+
+      <!-- Histórico -->
+      <div class="historico-section">
+        <div class="historico-header">
+          <span class="historico-title">HISTÓRICO</span>
+          <button class="btn-limpar-hist" id="btn-limpar-hist">LIMPAR</button>
+        </div>
+        <div id="historico-list" class="historico-list">
+          <p class="historico-empty">Nenhum cálculo realizado</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer Bar -->
+  <footer class="footer-bar" id="footer-bar">
+    <div class="footer-left">
+      <span class="footer-icon">💼</span>
+      <div>
+        <span class="footer-label">ÚLTIMO CÁLCULO</span>
+        <span class="footer-count" id="footer-ultimo">—</span>
+      </div>
+    </div>
+
+    <div class="footer-center">
+      <div class="total-block">
+        <span class="total-label">VALOR LIMPO</span>
+        <span class="total-value" id="footer-total">R$ 0</span>
+        <span class="parceiro-badge" id="parceiro-badge" style="display:none">✦ PARCEIRO +5%</span>
+      </div>
+    </div>
+
+    <div class="footer-right">
+      <div class="toggle-wrap" id="toggle-parceria-footer">
+        <span class="toggle-label" id="footer-toggle-label">NÃO PARCEIRO</span>
+        <div class="toggle-track-footer" id="toggle-track-footer">
+          <div class="toggle-thumb-footer" id="toggle-thumb-footer"></div>
+        </div>
+      </div>
+      <button class="btn-clear" id="btn-clear">
+        <span>✕</span> LIMPAR
+      </button>
+    </div>
+  </footer>
+
+  <div class="credit-footer">
+    <p class="credit-text"><span>//</span> Feito por laerte - discord: laerteliberte <span>//</span></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
